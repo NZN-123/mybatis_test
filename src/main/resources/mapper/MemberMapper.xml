@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mybatis.mapper.MemberMapper">
+    <!-- id = 메서드명 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO MEMBERS
+        (mem_name, mem_email)
+        VALUES
+        (#{name}, #{email})
+    </insert>
+    <!--  id, name, email / member_id, mem_name, mem_email -->
+    <!--    <select id="findAll" resultType="org.example.mybatis.dto.MemberViewDTO">-->
+    <!--        SELECT member_id AS id, mem_name AS name, mem_email AS email-->
+    <!--        FROM MEMBERS-->
+    <!--    </select>-->
+
+    <!--  resultMap 사용시 record X 무조건 class에서만 -->
+    <resultMap id="memberDetailMap" type="org.example.mybatis.entity.Member">
+        <result property="id" column="member_id"></result>
+        <result property="name" column="mem_name"></result>
+        <result property="email" column="mem_email"></result>
+    </resultMap>
+
+    <select id="findAll" resultMap="memberDetailMap">
+        SELECT *
+        FROM MEMBERS
+    </select>
+</mapper>
